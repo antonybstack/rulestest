@@ -1,0 +1,19 @@
+# .NET build artifacts
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.swp
+
+# Visual Studio Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Angular artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/

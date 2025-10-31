@@ -1,0 +1,53 @@
+<main>
+  <h1>{{ title }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="grid">
+      <label>
+        Customer Type
+        <select formControlName="customerType">
+          <option value="VIP">VIP</option>
+          <option value="Standard">Standard</option>
+          <option value="Partner">Partner</option>
+        </select>
+      </label>
+
+      <label>
+        Order Total ($)
+        <input type="number" formControlName="orderTotal" min="0" step="10" />
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" formControlName="hasLoyaltySubscription" />
+        Loyalty Subscription Active
+      </label>
+
+      <label>
+        Completed Orders
+        <input type="number" formControlName="completedOrders" min="0" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="!canSubmit()">Evaluate</button>
+      <button type="button" (click)="reset()" [disabled]="isLoading()">Reset</button>
+    </div>
+  </form>
+
+  <section *ngIf="result() as evaluation" class="result">
+    <h2>Suggested Discount: {{ evaluation.appliedDiscountRate | percent:'1.0-0' }}</h2>
+    <p>{{ evaluation.message }}</p>
+
+    <h3 *ngIf="evaluation.matchedRecommendations.length">Matched Rules</h3>
+    <ul>
+      <li *ngFor="let item of evaluation.matchedRecommendations">
+        <strong>{{ item.ruleName }}</strong>
+        <span>— {{ item.description }} ({{ item.discountRate | percent:'1.0-0' }})</span>
+      </li>
+    </ul>
+  </section>
+
+  <section *ngIf="errorMessage()" class="error">
+    {{ errorMessage() }}
+  </section>
+</main>
